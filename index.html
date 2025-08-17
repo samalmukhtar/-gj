@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة المنازل القمرية مع الخاتم السليماني</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0b0f12 0%, #1a2a3a 100%);
+            color: #fff;
+            font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            background: rgba(7, 16, 24, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+        }
+        
+        h1 {
+            color: #e74c3c;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(231, 76, 60, 0.5);
+        }
+        
+        .subtitle {
+            color: #9aa4ad;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 900px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .chess-board {
+            background: rgba(7, 16, 24, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            border: 1px solid #1a2430;
+            text-align: center;
+        }
+        
+        .panel-title {
+            color: #f39c12;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #2c3e50;
+        }
+        
+        .chess-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 5px;
+            margin: 0 auto;
+            max-width: 600px;
+        }
+        
+        .chess-cell {
+            aspect-ratio: 1;
+            background: #1a2a3a;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .chess-cell:nth-child(16n + 1),
+        .chess-cell:nth-child(16n + 3),
+        .chess-cell:nth-child(16n + 5),
+        .chess-cell:nth-child(16n + 7),
+        .chess-cell:nth-child(16n + 10),
+        .chess-cell:nth-child(16n + 12),
+        .chess-cell:nth-child(16n + 14),
+        .chess-cell:nth-child(16n + 16) {
+            background: #0b0f12;
+        }
+        
+        .chess-cell:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(231, 76, 60, 0.7);
+        }
+        
+        .cell-number {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            font-size: 0.8rem;
+            color: #9aa4ad;
+        }
+        
+        .moon-circle {
+            width: 100%;
+            height: 400px;
+            position: relative;
+            margin: 20px 0;
+        }
+        
+        .circle-container {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            margin: 0 auto;
+        }
+        
+        .circle {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid #34495e;
+            background: rgba(16, 22, 30, 0.8);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .center-point {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 12px;
+            height: 12px;
+            background: #e74c3c;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            box-shadow: 0 0 10px rgba(231, 76, 60, 0.8);
+        }
+        
+        .angle-line {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            height: 2px;
+            transform-origin: left center;
+            background: rgba(255, 255, 255, 0.3);
+            z-index: 2;
+        }
+        
+        .angle-label {
+            position: absolute;
+            color: #fff;
+            font-size: 14px;
+            transform: translate(-50%, -50%);
+            background: rgba(16, 22, 30, 0.8);
+            padding: 3px 8px;
+            border-radius: 4px;
+            z-index: 3;
+        }
+        
+        .time-label {
+            position: absolute;
+            color: #3498db;
+            font-size: 12px;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+        }
+        
+        .mansion-line {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            height: 2px;
+            transform-origin: left center;
+            background: #f1c40f;
+            z-index: 4;
+            width: 50%;
+        }
+        
+        .mansion-label {
+            position: absolute;
+            color: #f1c40f;
+            font-weight: bold;
+            font-size: 16px;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            background: rgba(16, 22, 30, 0.9);
+            padding: 5px 10px;
+            border-radius: 6px;
+            text-align: center;
+            max-width: 120px;
+        }
+        
+        .planet {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            transform: translate(-50%, -50%);
+            z-index: 6;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+        }
+        
+        .sun { background: radial-gradient(circle, #ffd700, #ff8c00); color: #000; }
+        .moon { background: radial-gradient(circle, #f0f0f0, #c0c0c0); color: #000; }
+        .mercury { background: radial-gradient(circle, #a9a9a9, #696969); color: #fff; }
+        .venus { background: radial-gradient(circle, #ffb6c1, #ff69b4); color: #000; }
+        .mars { background: radial-gradient(circle, #ff6347, #b22222); color: #fff; }
+        .jupiter { background: radial-gradient(circle, #deb887, #8b4513); color: #fff; }
+        .saturn { background: radial-gradient(circle, #f0e68c, #daa520); color: #000; }
+        
+        .mansion-details {
+            background: rgba(30, 40, 50, 0.7);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .info-row {
+            display: flex;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #34495e;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: #3498db;
+            min-width: 140px;
+            text-align: right;
+        }
+        
+        .info-value {
+            flex: 1;
+            color: #ecf0f1;
+            text-align: right;
+            padding-right: 15px;
+        }
+        
+        .seal-section {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px dashed #34495e;
+        }
+        
+        .seal-title {
+            color: #9b59b6;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .zodiac-signs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: center;
+        }
+        
+        .zodiac-badge {
+            background: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .fire { color: #FFD700; }
+        .earth { color: #FFFFFF; }
+        .air { color: #000000; }
+        .water { color: #1E90FF; }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #9aa4ad;
+            font-size: 0.9rem;
+            border-top: 1px solid #2c3e50;
+            margin-top: 40px;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-size: 1rem;
+            background: linear-gradient(to right, #e74c3c, #c0392b);
+            color: white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.5);
+        }
+        
+        .info-note {
+            background: rgba(52, 152, 219, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 3px solid #3498db;
+            text-align: center;
+        }
+        
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+        
+        .current-mansion {
+            background: rgba(231, 76, 60, 0.3) !important;
+            box-shadow: 0 0 15px rgba(231, 76, 60, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>لوحة المنازل القمرية مع الخاتم السليماني</h1>
+            <p class="subtitle">دائرة فلكية تفاعلية تظهر المنازل القمرية الـ 28 والكواكب والزوايا الفلكية مع الوقت المرتبط</p>
+        </header>
+        
+        <div class="grid-container">
+            <div class="chess-board">
+                <h2 class="panel-title">الخاتم السليماني</h2>
+                <p>انقر على أي مربع لعرض المنزلة القمرية والزوايا المرتبطة بها</p>
+                
+                <div class="chess-grid" id="chess-grid">
+                    <!-- سيتم إنشاء لوحة الشطرنج بواسطة الجافاسكربت -->
+                </div>
+                
+                <div class="info-note">
+                    <p>كل مربع يمثل منزلة قمرية مع زواياها الفلكية والوقت المرتبط بها</p>
+                    <p>الزاوية 0° في الأعلى (مثل الساعة 12) وتتحرك مع اتجاه عقارب الساعة</p>
+                </div>
+                
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #ffd700;"></div>
+                        <span>الشمس</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #f0f0f0;"></div>
+                        <span>القمر</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #a9a9a9;"></div>
+                        <span>عطارد</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #ffb6c1;"></div>
+                        <span>الزهرة</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #ff6347;"></div>
+                        <span>المريخ</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #deb887;"></div>
+                        <span>المشتري</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #f0e68c;"></div>
+                        <span>زحل</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chess-board">
+                <h2 class="panel-title">الدائرة الفلكية التفاعلية</h2>
+                
+                <div class="moon-circle">
+                    <div class="circle-container">
+                        <div class="circle">
+                            <div class="center-point"></div>
+                            <!-- الزوايا والكواكب سيتم إضافتها بواسطة الجافاسكربت -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mansion-details">
+                    <div class="info-row">
+                        <div class="info-label">اسم المنزلة:</div>
+                        <div class="info-value" id="current-mansion-name">الشرطان</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">الزاوية الحالية:</div>
+                        <div class="info-value" id="current-mansion-angle">0.00°</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">الحرف الكوني:</div>
+                        <div class="info-value" id="current-mansion-letter">أ</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">الدلالة:</div>
+                        <div class="info-value" id="current-mansion-meaning">بداية المشاريع الجديدة</div>
+                    </div>
+                    
+                    <div class="seal-section">
+                        <h3 class="seal-title">الخاتم السليماني</h3>
+                        <div class="info-row">
+                            <div class="info-label">حرف الحرب:</div>
+                            <div class="info-value" id="seal-war">فرد حرب الفاء لها تهطيل نطه احد الشمس</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">الطلسم:</div>
+                            <div class="info-value" id="seal-talisman">نجم مذهب رقيين</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">الأيام:</div>
+                            <div class="info-value" id="seal-days">الأحد، الاثنين، الثلاثاء</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>تم تصميم وتطوير لوحة المنازل القمرية مع الخاتم السليماني بناءً على الأصول الفلكية والتقنيات الحديثة</p>
+            <p>جميع الحقوق محفوظة © 2023</p>
+        </footer>
+    </div>
+
+    <script>
+        // بيانات المنازل القمرية الـ 28
+        const MOON_MANSIONS = [
+            {
+                name: "الشرطان", 
+                letter: "أ", 
+                angle: 0, 
+                meaning: "بداية المشاريع الجديدة",
+                seal: {
+                    war: "فرد حرب الفاء لها تهطيل نطه احد الشمس",
+                    talisman: "نجم مذهب رقيين",
+                    power: "قوة الفاء في الحرب والتهطيل",
+                    arabic: "الشمس، القمر، الزهرة، عطارد",
+                    syriac: "شمسا، قمرا، زهرتا، عطاردو",
+                    days: "الأحد، الاثنين، الثلاثاء",
+                    stars: "الشعرى اليمانية، السماك الرامح",
+                    planets: ["sun", "moon", "venus", "mercury"]
+                }
+            },
+            {
+                name: "البطين", 
+                letter: "ب", 
+                angle: 12.85, 
+                meaning: "التوازن الروحي",
+                seal: {
+                    war: "حرب الباء للدفاع والحماية",
+                    talisman: "هلال فضي",
+                    power: "قوة الباء في الحماية والدفاع",
+                    arabic: "المشتري، الزهرة، المريخ",
+                    syriac: "مشترى، زهرتا، مريخو",
+                    days: "الأربعاء، الخميس",
+                    stars: "النسر الواقع، النسر الطائر",
+                    planets: ["jupiter", "venus", "mars"]
+                }
+            },
+            {
+                name: "الثريا", 
+                letter: "ج", 
+                angle: 25.71, 
+                meaning: "الاتصال الكوني",
+                seal: {
+                    war: "حرف الجيم جبار مهما تعطيه",
+                    talisman: "شمس ذهبية",
+                    power: "قوة الجيم في الجبروت والقوة",
+                    arabic: "الشمس، القمر، زحل",
+                    syriac: "شمسا، قمرا، زحال",
+                    days: "الجمعة، السبت",
+                    stars: "الثريا، الدبران",
+                    planets: ["sun", "moon", "saturn"]
+                }
+            },
+            {
+                name: "الدبران", 
+                letter: "د", 
+                angle: 38.57, 
+                meaning: "القوة الداخلية",
+                seal: {
+                    war: "حرب الدال للقوة والصلابة",
+                    talisman: "درع حديدي",
+                    power: "قوة الدال في الصلابة والمتانة",
+                    arabic: "المريخ، الزهرة، عطارد",
+                    syriac: "مريخو، زهرتا، عطاردو",
+                    days: "الأحد، الاثنين",
+                    stars: "الدبران، قلب العقرب",
+                    planets: ["mars", "venus", "mercury"]
+                }
+            },
+            {
+                name: "الهقعة", 
+                letter: "ه", 
+                angle: 51.43, 
+                meaning: "الحماية الإلهية",
+                seal: {
+                    war: "حرب الهاء للستر والحماية",
+                    talisman: "خاتم فضي",
+                    power: "قوة الهاء في الحماية والستر",
+                    arabic: "القمر، المشتري، زحل",
+                    syriac: "قمرا، مشترى، زحال",
+                    days: "الثلاثاء، الأربعاء",
+                    stars: "سهيل، فم الحوت",
+                    planets: ["moon", "jupiter", "saturn"]
+                }
+            },
+            {
+                name: "الهنعة", 
+                letter: "و", 
+                angle: 64.28, 
+                meaning: "الرحمة السماوية",
+                seal: {
+                    war: "حرب الواو للرحمة والمغفرة",
+                    talisman: "سحابة بيضاء",
+                    power: "قوة الواو في الرحمة والعطف",
+                    arabic: "الزهرة، عطارد، الشمس",
+                    syriac: "زهرتا، عطاردو، شمسا",
+                    days: "الخميس، الجمعة",
+                    stars: "الرشا، الفرق",
+                    planets: ["venus", "mercury", "sun"]
+                }
+            },
+            {
+                name: "الذراع", 
+                letter: "ز", 
+                angle: 77.14, 
+                meaning: "القوة الجسدية",
+                seal: {
+                    war: "حرب الزاي للقوة والضرب",
+                    talisman: "سيف فولاذي",
+                    power: "قوة الزاي في الضرب والهجوم",
+                    arabic: "المريخ، زحل، القمر",
+                    syriac: "مريخو، زحال، قمرا",
+                    days: "السبت، الأحد",
+                    stars: "ذات الكرسي، الفكة",
+                    planets: ["mars", "saturn", "moon"]
+                }
+            },
+            {
+                name: "النثرة", 
+                letter: "ح", 
+                angle: 90.0, 
+                meaning: "البصيرة النافذة",
+                seal: {
+                    war: "حرب الحاء للرؤية والاستبصار",
+                    talisman: "عين ذهبية",
+                    power: "قوة الحاء في البصيرة والرؤية",
+                    arabic: "عطارد، الشمس، الزهرة",
+                    syriac: "عطاردو، شمسا، زهرتا",
+                    days: "الاثنين، الثلاثاء",
+                    stars: "النثرة، الطرفة",
+                    planets: ["mercury", "sun", "venus"]
+                }
+            },
+            {
+                name: "الطرفة", 
+                letter: "ط", 
+                angle: 102.85, 
+                meaning: "التجديد الروحي",
+                seal: {
+                    war: "حرب الطاء للتجديد والتحول",
+                    talisman: "وردة ذهبية",
+                    power: "قوة الطاء في التجديد والتحول",
+                    arabic: "الزهرة، المريخ، المشتري",
+                    syriac: "زهرتا، مريخو، مشترى",
+                    days: "الأربعاء، الخميس",
+                    stars: "الطرفة، الجبهة",
+                    planets: ["venus", "mars", "jupiter"]
+                }
+            },
+            {
+                name: "الجبهة", 
+                letter: "ي", 
+                angle: 115.71, 
+                meaning: "الشجاعة الأدبية",
+                seal: {
+                    war: "حرب الياء للشجاعة والجرأة",
+                    talisman: "سهم ذهبي",
+                    power: "قوة الياء في الشجاعة والجرأة",
+                    arabic: "عطارد، القمر، الشمس",
+                    syriac: "عطاردو، قمرا، شمسا",
+                    days: "الجمعة، السبت",
+                    stars: "الجبهة، الزبرة",
+                    planets: ["mercury", "moon", "sun"]
+                }
+            },
+            {
+                name: "الزبرة", 
+                letter: "ك", 
+                angle: 128.57, 
+                meaning: "الحكمة العملية",
+                seal: {
+                    war: "حرب الكاف للحكمة والتدبير",
+                    talisman: "كتاب مقدس",
+                    power: "قوة الكاف في الحكمة والتدبير",
+                    arabic: "زحل، المشتري، المريخ",
+                    syriac: "زحال، مشترى، مريخو",
+                    days: "الأحد، الاثنين",
+                    stars: "الزبرة، الصرفة",
+                    planets: ["saturn", "jupiter", "mars"]
+                }
+            },
+            {
+                name: "الصرفة", 
+                letter: "ل", 
+                angle: 141.43, 
+                meaning: "التغيير الإيجابي",
+                seal: {
+                    war: "حرب اللام للتغيير والتحول",
+                    talisman: "رياح متغيرة",
+                    power: "قوة اللام في التغيير والتحول",
+                    arabic: "الشمس، الزهرة، عطارد",
+                    syriac: "شمسا، زهرتا، عطاردو",
+                    days: "الثلاثاء، الأربعاء",
+                    stars: "الصرفة، العواء",
+                    planets: ["sun", "venus", "mercury"]
+                }
+            },
+            {
+                name: "العواء", 
+                letter: "م", 
+                angle: 154.28, 
+                meaning: "القيادة الحكيمة",
+                seal: {
+                    war: "حرب الميم للقيادة والحكمة",
+                    talisman: "صولجان ملكي",
+                    power: "قوة الميم في القيادة والحكمة",
+                    arabic: "القمر، المريخ، الزهرة",
+                    syriac: "قمرa, مريخو، زهرتا",
+                    days: "الخميس، الجمعة",
+                    stars: "العواء، السماك",
+                    planets: ["moon", "mars", "venus"]
+                }
+            },
+            {
+                name: "السماك", 
+                letter: "ن", 
+                angle: 167.14, 
+                meaning: "العدالة الكونية",
+                seal: {
+                    war: "حرب النون للعدل والإنصاف",
+                    talisman: "ميزان ذهبي",
+                    power: "قوة النون في العدل والإنصاف",
+                    arabic: "الزهرة، عطارد، القمر",
+                    syriac: "زهرتا، عطاردو، قمرا",
+                    days: "السبت، الأحد",
+                    stars: "السماك، الغفر",
+                    planets: ["venus", "mercury", "moon"]
+                }
+            },
+            {
+                name: "الغفر", 
+                letter: "س", 
+                angle: 180.0, 
+                meaning: "المغفرة الإلهية",
+                seal: {
+                    war: "حرب السين للمغفرة والرحمة",
+                    talisman: "غيمة ممطرة",
+                    power: "قوة السين في المغفرة والرحمة",
+                    arabic: "عطارد، الشمس، المريخ",
+                    syriac: "عطاردو، شمسا، مريخو",
+                    days: "الاثنين، الثلاثاء",
+                    stars: "الغفر، الزبانا",
+                    planets: ["mercury", "sun", "mars"]
+                }
+            },
+            {
+                name: "الزبانا", 
+                letter: "ع", 
+                angle: 192.85, 
+                meaning: "التوازن المادي",
+                seal: {
+                    war: "حرب العين للتوازن والاستقرار",
+                    talisman: "بناء متوازن",
+                    power: "قوة العين في التوازن والاستقرار",
+                    arabic: "المريخ، الزهرة، المشتري",
+                    syriac: "مريخو، زهرتا، مشترى",
+                    days: "الأربعاء، الخميس",
+                    stars: "الزبانا، الإكليل",
+                    planets: ["mars", "venus", "jupiter"]
+                }
+            },
+            {
+                name: "الإكليل", 
+                letter: "ف", 
+                angle: 205.71, 
+                meaning: "التاج الروحي",
+                seal: {
+                    war: "حرب الفاء للروحانية والقداسة",
+                    talisman: "تاج ملكي",
+                    power: "قوة الفاء في الروحانية والقداسة",
+                    arabic: "الشمس، القمر، زحل",
+                    syriac: "شمسا، قمرا، زحال",
+                    days: "الجمعة، السبت",
+                    stars: "الإكليل، القلب",
+                    planets: ["sun", "moon", "saturn"]
+                }
+            },
+            {
+                name: "القلب", 
+                letter: "ص", 
+                angle: 218.57, 
+                meaning: "مركز الطاقة",
+                seal: {
+                    war: "حرب الصاد للطاقة والقوة",
+                    talisman: "قلب نابض",
+                    power: "قوة الصاد في الطاقة والقوة",
+                    arabic: "الزهرة، عطارد، المريخ",
+                    syriac: "زهرتا، عطاردو، مريخو",
+                    days: "الأحد، الاثنين",
+                    stars: "القلب، الشولة",
+                    planets: ["venus", "mercury", "mars"]
+                }
+            },
+            {
+                name: "الشولة", 
+                letter: "ق", 
+                angle: 231.43, 
+                meaning: "التحول الكبير",
+                seal: {
+                    war: "حرب القاف للتحول والتغيير الجذري",
+                    talisman: "فراشة متحولة",
+                    power: "قوة القاف في التحول والتغيير",
+                    arabic: "القمر، الشمس، المشتري",
+                    syriac: "قمرا، شمسا، مشترى",
+                    days: "الثلاثاء، الأربعاء",
+                    stars: "الشولة، النعائم",
+                    planets: ["moon", "sun", "jupiter"]
+                }
+            },
+            {
+                name: "النعائم", 
+                letter: "ر", 
+                angle: 244.28, 
+                meaning: "البركات السماوية",
+                seal: {
+                    war: "حرب الراء للبركة والوفرة",
+                    talisman: "سلة خيرات",
+                    power: "قوة الراء في البركة والوفرة",
+                    arabic: "عطارد، الزهرة، القمر",
+                    syriac: "عطاردو، زهرتا، قمرا",
+                    days: "الخميس، الجمعة",
+                    stars: "النعائم، البلدة",
+                    planets: ["mercury", "venus", "moon"]
+                }
+            },
+            {
+                name: "البلدة", 
+                letter: "ش", 
+                angle: 257.14, 
+                meaning: "الاستقرار الأرضي",
+                seal: {
+                    war: "حرب الشين للاستقرار والثبات",
+                    talisman: "صخرة ثابتة",
+                    power: "قوة الشين في الاستقرار والثبات",
+                    arabic: "المريخ، زحل، الشمس",
+                    syriac: "مريخو، زحال، شمسا",
+                    days: "السبت، الأحد",
+                    stars: "البلدة، سعد الذابح",
+                    planets: ["mars", "saturn", "sun"]
+                }
+            },
+            {
+                name: "سعد الذابح", 
+                letter: "ت", 
+                angle: 270.0, 
+                meaning: "التضحية الإيجابية",
+                seal: {
+                    war: "حرب التاء للتضحية والفداء",
+                    talisman: "سكين مقدسة",
+                    power: "قوة التاء في التضحية والفداء",
+                    arabic: "الزهرة، المشتري، عطارد",
+                    syriac: "زهرتا، مشترى، عطاردo",
+                    days: "الاثنين، الثلاثاء",
+                    stars: "سعد الذابح، سعد بلع",
+                    planets: ["venus", "jupiter", "mercury"]
+                }
+            },
+            {
+                name: "سعد بلع", 
+                letter: "ث", 
+                angle: 282.85, 
+                meaning: "القبول الإلهي",
+                seal: {
+                    war: "حرب الثاء للقبول والرضا",
+                    talisman: "يد مفتوحة",
+                    power: "قوة الثاء في القبول والرضا",
+                    arabic: "القمر، المريخ، الزهرة",
+                    syriac: "قمرا، مريخو، زهرتا",
+                    days: "الأربعاء، الخميس",
+                    stars: "سعد بلع، سعد السعود",
+                    planets: ["moon", "mars", "venus"]
+                }
+            },
+            {
+                name: "سعد السعود", 
+                letter: "خ", 
+                angle: 295.71, 
+                meaning: "السعادة الدائمة",
+                seal: {
+                    war: "حرب الخاء للسعادة والفرح",
+                    talisman: "وجه مبتسم",
+                    power: "قوة الخاء في السعادة والفرح",
+                    arabic: "الشمس، عطارد، القمر",
+                    syriac: "شمسا، عطاردو، قمرا",
+                    days: "الجمعة، السبت",
+                    stars: "سعد السعود، سعد الأخبية",
+                    planets: ["sun", "mercury", "moon"]
+                }
+            },
+            {
+                name: "سعد الأخبية", 
+                letter: "ذ", 
+                angle: 308.57, 
+                meaning: "الأسرار الكونية",
+                seal: {
+                    war: "حرب الذال للأسرار والخفايا",
+                    talisman: "صندوق مغلق",
+                    power: "قوة الذال في الأسرار والخفايا",
+                    arabic: "المشتري، المريخ، الزهرة",
+                    syriac: "مشترى، مريخو، زهرتا",
+                    days: "الأحد، الاثنين",
+                    stars: "سعد الأخبية، المقدم",
+                    planets: ["jupiter", "mars", "venus"]
+                }
+            },
+            {
+                name: "المقدم", 
+                letter: "ض", 
+                angle: 321.43, 
+                meaning: "البدايات الجديدة",
+                seal: {
+                    war: "حرب الضاد للبدايات والتأسيس",
+                    talisman: "بذرة نابتة",
+                    power: "قوة الضاد في البدايات والتأسيس",
+                    arabic: "عطارد، القمر، الشمس",
+                    syriac: "عطاردو، قمرا، شمسا",
+                    days: "الثلاثاء، الأربعاء",
+                    stars: "المقدم، المؤخر",
+                    planets: ["mercury", "moon", "sun"]
+                }
+            },
+            {
+                name: "المؤخر", 
+                letter: "ظ", 
+                angle: 334.28, 
+                meaning: "إنهاء المراحل",
+                seal: {
+                    war: "حرب الظاء للنهايات والختام",
+                    talisman: "نهاية الطريق",
+                    power: "قوة الظاء في النهايات والختام",
+                    arabic: "الزهرة، الشمس، المريخ",
+                    syriac: "زهرتا، شمسا، مريخو",
+                    days: "الخميس، الجمعة",
+                    stars: "المؤخر، الرشاء",
+                    planets: ["venus", "sun", "mars"]
+                }
+            },
+            {
+                name: "الرشاء", 
+                letter: "غ", 
+                angle: 347.14, 
+                meaning: "الرشد الإلهي",
+                seal: {
+                    war: "حرب الغين للرشد والحكمة",
+                    talisman: "بوصلة ذهبية",
+                    power: "قوة الغين في الرشد والحكمة",
+                    arabic: "القمر، عطارد، المشتري",
+                    syriac: "قمرا، عطاردو، مشترى",
+                    days: "السبت، الأحد",
+                    stars: "الرشاء، الشرطان",
+                    planets: ["moon", "mercury", "jupiter"]
+                }
+            }
+        ];
+
+        // حالة التطبيق
+        let currentMansionIndex = 0;
+
+        // تهيئة التطبيق
+        function initApp() {
+            createChessBoard();
+            renderMansionCircle();
+            updateMansionDetails();
+        }
+
+        // إنشاء لوحة الشطرنج
+        function createChessBoard() {
+            const grid = document.getElementById('chess-grid');
+            grid.innerHTML = '';
+            
+            for (let i = 0; i < 64; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'chess-cell';
+                cell.dataset.index = i;
+                
+                const cellNumber = document.createElement('div');
+                cellNumber.className = 'cell-number';
+                cellNumber.textContent = i + 1;
+                cell.appendChild(cellNumber);
+                
+                const mansionIndex = i % MOON_MANSIONS.length;
+                const mansion = MOON_MANSIONS[mansionIndex];
+                cell.innerHTML += `<div>${mansion.letter}</div>`;
+                
+                cell.addEventListener('click', () => {
+                    currentMansionIndex = mansionIndex;
+                    renderMansionCircle();
+                    updateMansionDetails();
+                    highlightCurrentMansion();
+                });
+                
+                grid.appendChild(cell);
+            }
+            
+            // تمييز المنزلة الأولى عند التحميل
+            highlightCurrentMansion();
+        }
+
+        // تمييز المنزلة الحالية على لوحة الشطرنج
+        function highlightCurrentMansion() {
+            // إزالة التمييز السابق
+            document.querySelectorAll('.chess-cell').forEach(cell => {
+                cell.classList.remove('current-mansion');
+            });
+            
+            // تمييز المنزلة الحالية
+            document.querySelectorAll('.chess-cell').forEach(cell => {
+                if (parseInt(cell.dataset.index) % MOON_MANSIONS.length === currentMansionIndex) {
+                    cell.classList.add('current-mansion');
+                }
+            });
+        }
+
+        // رسم دائرة المنزلة القمرية
+        function renderMansionCircle() {
+            const container = document.querySelector('.circle-container');
+            const existingCircle = document.querySelector('.circle');
+            const newCircle = existingCircle.cloneNode(true);
+            
+            // إزالة العناصر القديمة
+            while (newCircle.firstChild) {
+                newCircle.removeChild(newCircle.firstChild);
+            }
+            
+            // إضافة النقطة المركزية
+            const centerPoint = document.createElement('div');
+            centerPoint.className = 'center-point';
+            newCircle.appendChild(centerPoint);
+            
+            // الحصول على المنزلة الحالية
+            const mansion = MOON_MANSIONS[currentMansionIndex];
+            
+            // إضافة الزوايا والساعات
+            for (let i = 0; i < 360; i += 30) {
+                const angle = i;
+                const radians = angle * Math.PI / 180;
+                const radius = 160;
+                
+                // خط الزاوية
+                const line = document.createElement('div');
+                line.className = 'angle-line';
+                line.style.width = `${radius}px`;
+                line.style.transform = `translate(0, -1px) rotate(${angle}deg)`;
+                newCircle.appendChild(line);
+                
+                // تسمية الزاوية
+                const label = document.createElement('div');
+                label.className = 'angle-label';
+                label.textContent = `${angle}°`;
+                label.style.left = `${175 + radius * Math.cos(radians)}px`;
+                label.style.top = `${175 - radius * Math.sin(radians)}px`;
+                newCircle.appendChild(label);
+                
+                // تسمية الوقت (الساعة)
+                const hours = angle / 15;
+                const timeLabel = document.createElement('div');
+                timeLabel.className = 'time-label';
+                timeLabel.textContent = `${hours}:00`;
+                timeLabel.style.left = `${175 + (radius + 25) * Math.cos(radians)}px`;
+                timeLabel.style.top = `${175 - (radius + 25) * Math.sin(radians)}px`;
+                newCircle.appendChild(timeLabel);
+            }
+            
+            // إضافة خط المنزلة الحالية
+            const mansionRadians = mansion.angle * Math.PI / 180;
+            const mansionLine = document.createElement('div');
+            mansionLine.className = 'mansion-line';
+            mansionLine.style.width = '160px';
+            mansionLine.style.transform = `translate(0, -1px) rotate(${mansion.angle}deg)`;
+            newCircle.appendChild(mansionLine);
+            
+            // تسمية المنزلة
+            const mansionLabel = document.createElement('div');
+            mansionLabel.className = 'mansion-label';
+            mansionLabel.textContent = `${mansion.name}\n(${mansion.angle}°)`;
+            mansionLabel.style.left = `${175 + 180 * Math.cos(mansionRadians)}px`;
+            mansionLabel.style.top = `${175 - 180 * Math.sin(mansionRadians)}px`;
+            newCircle.appendChild(mansionLabel);
+            
+            // إضافة الكواكب
+            mansion.seal.planets.forEach((planet, index) => {
+                // توزيع الكواكب حول المنزلة
+                const planetAngle = (mansion.angle + 45 * index) % 360;
+                const planetRadians = planetAngle * Math.PI / 180;
+                const planetDistance = 100 + (index * 20);
+                
+                const planetEl = document.createElement('div');
+                planetEl.className = `planet ${planet}`;
+                planetEl.textContent = getPlanetSymbol(planet);
+                planetEl.style.left = `${175 + planetDistance * Math.cos(planetRadians)}px`;
+                planetEl.style.top = `${175 - planetDistance * Math.sin(planetRadians)}px`;
+                newCircle.appendChild(planetEl);
+            });
+            
+            // استبدال الدائرة القديمة بالجديدة
+            existingCircle.parentNode.replaceChild(newCircle, existingCircle);
+        }
+
+        // الحصول على رمز الكوكب
+        function getPlanetSymbol(planet) {
+            const symbols = {
+                'sun': '☉',
+                'moon': '☽',
+                'mercury': '☿',
+                'venus': '♀',
+                'mars': '♂',
+                'jupiter': '♃',
+                'saturn': '♄'
+            };
+            return symbols[planet] || planet.charAt(0).toUpperCase();
+        }
+
+        // تحديث تفاصيل المنزلة الحالية
+        function updateMansionDetails() {
+            const mansion = MOON_MANSIONS[currentMansionIndex];
+            
+            document.getElementById('current-mansion-name').textContent = mansion.name;
+            document.getElementById('current-mansion-angle').textContent = `${mansion.angle}°`;
+            document.getElementById('current-mansion-letter').textContent = mansion.letter;
+            document.getElementById('current-mansion-meaning').textContent = mansion.meaning;
+            
+            document.getElementById('seal-war').textContent = mansion.seal.war;
+            document.getElementById('seal-talisman').textContent = mansion.seal.talisman;
+            document.getElementById('seal-days').textContent = mansion.seal.days;
+        }
+
+        // بدء التطبيق عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
